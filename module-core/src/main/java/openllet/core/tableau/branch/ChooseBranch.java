@@ -17,7 +17,9 @@ public class ChooseBranch extends DisjunctionBranch
 {
 	public ChooseBranch(final ABox abox, final CompletionStrategy completion, final Node node, final ATermAppl c, final DependencySet ds)
 	{
-		super(abox, completion, node, c, ds, new ATermAppl[] { ATermUtils.negate(c), c });
+		// Key the statistics by the binary choice, not by c: c may itself be
+		// a disjunction with a different number (and ordering) of alternatives.
+		super(abox, completion, node, ATermUtils.makeOr(ATermUtils.negate(c), c), ds, new ATermAppl[] { ATermUtils.negate(c), c });
 	}
 
 	@Override
