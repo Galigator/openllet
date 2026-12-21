@@ -141,7 +141,7 @@ public class SimplifiedELClassifier extends CDOptimizedTaxonomyBuilder
 			return;
 		}
 
-		for (final ConceptInfo supOfSucc : succ.getSuperClasses())
+		for (final ConceptInfo supOfSucc : CollectionUtils.makeList(succ.getSuperClasses()))
 			addSuccessor(pred, p, supOfSucc);
 
 		if (!RoleChainCache.isAnon(p))
@@ -220,7 +220,7 @@ public class SimplifiedELClassifier extends CDOptimizedTaxonomyBuilder
 			return;
 		}
 
-		for (final ConceptInfo supOfSup : sup.getSuperClasses())
+		for (final ConceptInfo supOfSup : CollectionUtils.makeList(sup.getSuperClasses()))
 			if (!supOfSup.equals(sup))
 				addToQueue(sub, supOfSup);
 
